@@ -15,8 +15,11 @@ class StrategyState(TypedDict):
 
     Attributes
     ----------
+    company_name : str
+        The raw company name provided by the user (e.g. "Tesla", "Nike").
     company_context : str
-        Free-text description of the company, industry, and strategic question.
+        Rich, structured brief compiled by the Interviewer Agent from the
+        intake conversation.  This is what downstream agents consume.
     external_analysis : Dict[str, Any]
         Raw PESTEL & Porter's Five Forces analysis results.
     internal_analysis : Dict[str, Any]
@@ -35,6 +38,7 @@ class StrategyState(TypedDict):
         LangGraph message accumulator for tracing & debugging.
     """
 
+    company_name: str
     company_context: str
     external_analysis: Dict[str, Any]
     internal_analysis: Dict[str, Any]
@@ -42,4 +46,8 @@ class StrategyState(TypedDict):
     ife_matrix: List[Dict[str, Any]]
     tows_strategies: List[str]
     action_plan: Dict[str, Any]
+    external_feedback: str
+    internal_feedback: str
+    tows_feedback: str
+    implementation_feedback: str
     messages: Annotated[list, add_messages]

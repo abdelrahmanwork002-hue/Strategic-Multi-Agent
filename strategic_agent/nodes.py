@@ -55,28 +55,33 @@ def external_audit_node(state: StrategyState) -> Dict[str, Any]:
 
     Reads
     -----
-    company_context
+    company_context, external_feedback
 
     Writes
     ------
     external_analysis, efe_matrix, messages
     """
     context = state["company_context"]
-    prompt = EXTERNAL_AUDIT_PROMPT.format(company_context=context)
+    feedback = state.get("external_feedback") or "None"
+    prompt = EXTERNAL_AUDIT_PROMPT.format(company_context=context, feedback=feedback)
 
     logger.info("🌍  External Audit agent invoked")
     response = llm.invoke([HumanMessage(content=prompt)])
 
     efe_data = _parse_json_from_response(response.content)
 
-    # Normalise: ensure it's always a list of dicts
-    if isinstance(efe_data, list):
-        efe_matrix = efe_data
+    if isinstance(efe_data, dict):
+        text_analysis = efe_data.get("text_analysis", "")
+        efe_matrix = efe_data.get("efe_matrix", [])
     else:
-        efe_matrix = [{"factor": str(efe_data), "type": "Unknown", "weight": 0.0, "rating": 0}]
+        text_analysis = str(efe_data)
+        efe_matrix = []
 
     return {
-        "external_analysis": {"raw_response": response.content},
+        "external_analysis": {
+            "raw_response": response.content,
+            "text_analysis": text_analysis,
+        },
         "efe_matrix": efe_matrix,
         "messages": [AIMessage(content=f"[External Audit] Identified {len(efe_matrix)} external factors.")],
     }
@@ -89,27 +94,33 @@ def internal_audit_node(state: StrategyState) -> Dict[str, Any]:
 
     Reads
     -----
-    company_context
+    company_context, internal_feedback
 
     Writes
     ------
     internal_analysis, ife_matrix, messages
     """
     context = state["company_context"]
-    prompt = INTERNAL_AUDIT_PROMPT.format(company_context=context)
+    feedback = state.get("internal_feedback") or "None"
+    prompt = INTERNAL_AUDIT_PROMPT.format(company_context=context, feedback=feedback)
 
     logger.info("🏢  Internal Audit agent invoked")
     response = llm.invoke([HumanMessage(content=prompt)])
 
     ife_data = _parse_json_from_response(response.content)
 
-    if isinstance(ife_data, list):
-        ife_matrix = ife_data
+    if isinstance(ife_data, dict):
+        text_analysis = ife_data.get("text_analysis", "")
+        ife_matrix = ife_data.get("ife_matrix", [])
     else:
-        ife_matrix = [{"factor": str(ife_data), "type": "Unknown", "weight": 0.0, "rating": 0}]
+        text_analysis = str(ife_data)
+        ife_matrix = []
 
     return {
-        "internal_analysis": {"raw_response": response.content},
+        "internal_analysis": {
+            "raw_response": response.content,
+            "text_analysis": text_analysis,
+        },
         "ife_matrix": ife_matrix,
         "messages": [AIMessage(content=f"[Internal Audit] Identified {len(ife_matrix)} internal factors.")],
     }
@@ -122,7 +133,7 @@ def strategy_formulation_node(state: StrategyState) -> Dict[str, Any]:
 
     Reads
     -----
-    efe_matrix, ife_matrix
+    efe_matrix, ife_matrix, tows_feedback
 
     Writes
     ------
@@ -130,17 +141,26 @@ def strategy_formulation_node(state: StrategyState) -> Dict[str, Any]:
     """
     efe = state.get("efe_matrix", [])
     ife = state.get("ife_matrix", [])
+    feedback = state.get("tows_feedback") or "None"
 
     prompt = TOWS_MATCHING_PROMPT.format(
         ife_matrix=json.dumps(ife, indent=2),
         efe_matrix=json.dumps(efe, indent=2),
+        feedback=feedback,
     )
 
     logger.info("🔀  Strategy Formulation (TOWS) agent invoked")
     response = llm.invoke([HumanMessage(content=prompt)])
 
+    tows_data = _parse_json_from_response(response.content)
+
+    if isinstance(tows_data, dict):
+        tows_analysis = tows_data.get("tows_analysis", "")
+    else:
+        tows_analysis = str(tows_data)
+
     return {
-        "tows_strategies": [response.content],
+        "tows_strategies": [tows_analysis],
         "messages": [AIMessage(content="[TOWS Matching] Strategies formulated.")],
     }
 
@@ -152,22 +172,31 @@ def implementation_node(state: StrategyState) -> Dict[str, Any]:
 
     Reads
     -----
-    tows_strategies
+    tows_strategies, implementation_feedback
 
     Writes
     ------
     action_plan, messages
     """
     strategies = state.get("tows_strategies", [])
+    feedback = state.get("implementation_feedback") or "None"
 
     prompt = IMPLEMENTATION_PROMPT.format(
         tows_strategies="\n\n".join(strategies),
+        feedback=feedback,
     )
 
     logger.info("🚀  Implementation & Control agent invoked")
     response = llm.invoke([HumanMessage(content=prompt)])
 
+    impl_data = _parse_json_from_response(response.content)
+
+    if isinstance(impl_data, dict):
+        action_plan = impl_data.get("action_plan", "")
+    else:
+        action_plan = str(impl_data)
+
     return {
-        "action_plan": {"details": response.content},
+        "action_plan": {"details": action_plan},
         "messages": [AIMessage(content="[Implementation] Action plan generated.")],
     }
