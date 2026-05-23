@@ -12,7 +12,7 @@ from typing import Any, Dict, List
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, AIMessage
 
-from strategic_agent.config import MODEL_NAME, MODEL_TEMPERATURE, OPENAI_API_KEY
+from strategic_agent.config import MODEL_NAME, MODEL_TEMPERATURE, API_KEY, BASE_URL
 from strategic_agent.state import StrategyState
 from strategic_agent.prompts import (
     EXTERNAL_AUDIT_PROMPT,
@@ -27,7 +27,8 @@ logger = logging.getLogger(__name__)
 llm = ChatOpenAI(
     model=MODEL_NAME,
     temperature=MODEL_TEMPERATURE,
-    api_key=OPENAI_API_KEY,
+    api_key=API_KEY,
+    base_url=BASE_URL,
 )
 
 
