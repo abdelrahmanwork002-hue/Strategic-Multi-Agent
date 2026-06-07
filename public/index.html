@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic AI Agent - Pro Edition</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="hero">
+            <h1>Strategic AI <span class="accent">Agent</span></h1>
+            <p>Granular Strategy Execution Pipeline.</p>
+        </header>
+
+        <main class="content-grid">
+            <section class="input-section glass-panel">
+                <form id="strategyForm">
+                    <div class="form-group">
+                        <label for="companyName">Company Name</label>
+                        <input type="text" id="companyName" name="companyName" placeholder="e.g. Pentavalue" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contextText">Business Context</label>
+                        <textarea id="contextText" name="contextText" rows="8" placeholder="Paste all required context..." required></textarea>
+                    </div>
+
+                    <div class="form-group toggle-container">
+                        <label class="switch">
+                            <input type="checkbox" id="enableValidation" name="enableValidation">
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="toggle-label">Enable AI Validation (Improves quality, increases time)</span>
+                    </div>
+
+                    <button type="submit" id="generateBtn" class="btn-primary">
+                        Start Pipeline
+                    </button>
+                </form>
+            </section>
+
+            <section class="output-section glass-panel" id="outputSection" style="display: none;">
+                <div class="output-header">
+                    <h2>Pipeline Execution Status</h2>
+                    <span id="pipelineStatus" class="status-badge">Running...</span>
+                </div>
+                
+                <div class="stepper-container" id="stepperContainer">
+                    <!-- Steps will be injected dynamically by JS -->
+                </div>
+
+                <div id="finalActions" style="margin-top: 2rem; text-align: center; opacity: 0.5; pointer-events: none; transition: all 0.3s ease;">
+                    <h3>🎉 Strategic Plan Compiled!</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">All analyses have been completed and merged into the final report.</p>
+                    <a id="downloadMasterBtn" href="#" target="_blank" class="btn-primary" style="display: inline-block; text-decoration: none; max-width: 300px; margin: 0 auto; background: linear-gradient(135deg, #4ade80, #16a34a); opacity: 0.5;">
+                        📥 Download Full Strategy Plan
+                    </a>
+                </div>
+                
+                <div id="errorActions" style="display: none; margin-top: 2rem; text-align: center; background: rgba(239, 68, 68, 0.1); padding: 1.5rem; border-radius: 0.5rem; border: 1px solid #ef4444;">
+                    <h3 style="color: #f87171; margin-bottom: 0.5rem;">⚠️ Pipeline Stopped</h3>
+                    <p id="errorDescription" style="color: var(--text-secondary); margin-bottom: 1.5rem;">An error occurred during execution.</p>
+                    <button id="retryBtn" class="btn-primary" style="background: linear-gradient(135deg, #ef4444, #b91c1c); width: auto; padding: 0.75rem 2rem;">
+                        🔄 Reload & Retry
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

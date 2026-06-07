@@ -1,0 +1,52 @@
+We need to produce JSON with 10-15 factors. Must sum weights to exactly 1.0. Provide type, weight, rating, justification. Use factors from the text: political, economic, digital economy, AI, SaaS, venture capital, data residency, cybersecurity, tax incentives, grants, export restrictions, sanctions, data sovereignty, digital Egypt 2030, cross-functional ecosystem, local data centers, etc. Also threats: regional tensions, sanctions, currency volatility, foreign exchange controls, data residency requirements, cybersecurity oversight, limited liquidity, inflation, etc.
+
+We need 10-15 factors. Let's pick 12 factors.
+
+We must assign weights that sum to 1.0. Let's decide weights.
+
+We need to reflect relative importance. Let's assign:
+
+1. Digital Egypt 2030 initiative (opportunity) weight 0.10
+2. Tax incentives and grants for tech firms (opportunity) weight 0.08
+3. Bilateral trade agreements easing export restrictions (opportunity) weight 0.07
+4. Data residency requirement for local data centers (threat) weight 0.09
+5. Data sovereignty and cybersecurity oversight (threat) weight 0.08
+6. Regional tensions in Gulf and MENA (threat) weight 0.07
+7. Sanctions on certain countries affecting supply chains (threat) weight 0.06
+8. AI and SaaS services share of digital economy (opportunity) weight 0.10
+9. Venture capital inflows in Cairo's Silicon Desert (opportunity) weight 0.07
+10. Currency volatility of Egyptian pound (threat) weight 0.07
+11. Foreign exchange controls limiting repatriation (threat) weight 0.05
+12. Inflation and monetary tightening (threat) weight 0.05
+
+Let's sum: 0.10+0.08+0.07+0.09+0.08+0.07+0.06+0.10+0.07+0.07+0.05+0.05 = 0.88? Let's calculate: 0.10+0.08=0.18; +0.07=0.25; +0.09=0.34; +0.08=0.42; +0.07=0.49; +0.06=0.55; +0.10=0.65; +0.07=0.72; +0.07=0.79; +0.05=0.84; +0.05=0.89. We need 1.0. We need 0.11 more. We can add another factor or increase weights. Let's add one more factor: "Digital economy projected to hit $200bn by 2025" (opportunity) weight 0.11. That brings sum to 1.0. But we already have AI and SaaS share 30% of digital economy; maybe we can combine. But we can keep both. Let's add "Digital economy growth to $200bn by 2025" weight 0.11.
+
+Now sum: 0.89+0.11=1.0. Good.
+
+Now we need rating 1-4. Provide rating based on response quality. For opportunities, rating 3 or 4. For threats, rating 3 or 4. We can assign 4 for high importance, 3 for moderate.
+
+Let's assign:
+
+1. Digital Egypt 2030 initiative - rating 4
+2. Tax incentives and grants - rating 4
+3. Bilateral trade agreements - rating 3
+4. Data residency requirement - rating 4
+5. Data sovereignty and cybersecurity oversight - rating 4
+6. Regional tensions - rating 3
+7. Sanctions on certain countries - rating 3
+8. AI and SaaS services share - rating 4
+9. Venture capital inflows - rating 3
+10. Currency volatility - rating 4
+11. Foreign exchange controls - rating 3
+12. Inflation and monetary tightening - rating 3
+13. Digital economy growth to $200bn - rating 4
+
+Now we need justification for each: 1-2 sentences.
+
+Let's craft.
+
+Now produce JSON object with key "efe_matrix" containing list of objects.
+
+Make sure no markdown. Ensure JSON is valid.
+
+Let's produce.

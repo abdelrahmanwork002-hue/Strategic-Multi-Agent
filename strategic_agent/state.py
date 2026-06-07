@@ -20,6 +20,8 @@ class StrategyState(TypedDict):
     company_context : str
         Rich, structured brief compiled by the Interviewer Agent from the
         intake conversation.  This is what downstream agents consume.
+    verified_research : str
+        Live web search data compiled to ground the analysis in verifiable facts.
     external_analysis : Dict[str, Any]
         Raw PESTEL & Porter's Five Forces analysis results.
     internal_analysis : Dict[str, Any]
@@ -34,18 +36,38 @@ class StrategyState(TypedDict):
         Matched strategic options produced by the TOWS matrix engine.
     action_plan : Dict[str, Any]
         Implementation roadmap: projects, budgets, timelines, KPIs.
+    source_registry : List[Dict[str, Any]]
+        Explicit registry of verifiable data anchors for EFE/IFE factors.
+    audit_validation_status : str
+        Tracks if the audit phase needs revision.
+    tows_validation_status : str
+        Tracks if the TOWS matching phase needs revision.
+    implementation_validation_status : str
+        Tracks if the implementation phase needs revision.
     messages : list
         LangGraph message accumulator for tracing & debugging.
     """
 
     company_name: str
     company_context: str
-    external_analysis: Dict[str, Any]
-    internal_analysis: Dict[str, Any]
+    verified_research: str
+    pestel_analysis: str
+    porters_analysis: str
     efe_matrix: List[Dict[str, Any]]
+    vrio_analysis: str
+    value_chain_analysis: str
     ife_matrix: List[Dict[str, Any]]
+    swot_matrix: Dict[str, List[Dict[str, Any]]]
+    strategic_summary: str
     tows_strategies: List[str]
+    strategic_objectives: str
     action_plan: Dict[str, Any]
+    source_registry: List[Dict[str, Any]]
+    output_files: Dict[str, str]
+    enable_validation: bool
+    audit_validation_status: str
+    tows_validation_status: str
+    implementation_validation_status: str
     external_feedback: str
     internal_feedback: str
     tows_feedback: str

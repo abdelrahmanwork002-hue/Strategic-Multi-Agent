@@ -14,7 +14,7 @@ from typing import List, Dict
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 
-from strategic_agent.config import MODEL_NAME, MODEL_TEMPERATURE, API_KEY, BASE_URL
+from strategic_agent.config import MODEL_NAME, MODEL_TEMPERATURE, API_KEY, BASE_URL, invoke_llm_with_retry
 from strategic_agent.prompts import INTERVIEWER_SYSTEM_PROMPT, INTERVIEWER_COMPILE_PROMPT
 
 logger = logging.getLogger(__name__)
@@ -50,7 +50,7 @@ def _check_ready(conversation: List[Dict[str, str]]) -> bool:
             messages.append(HumanMessage(content=turn["content"]))
     messages.append(HumanMessage(content=check_prompt))
 
-    response = llm.invoke(messages)
+    response = invoke_llm_with_retry(llm, messages)
     return "YES" in response.content.upper()
 
 
@@ -64,7 +64,7 @@ def _compile_context(company_name: str, conversation: List[Dict[str, str]]) -> s
         company_name=company_name,
         transcript=transcript,
     )
-    response = llm.invoke([HumanMessage(content=prompt)])
+    response = invoke_llm_with_retry(llm, [HumanMessage(content=prompt)])
     return response.content
 
 
@@ -107,7 +107,7 @@ def run_interview(company_name: str, max_rounds: int = 8) -> str:
                 messages.append(HumanMessage(content=turn["content"]))
 
         # Generate the next question(s)
-        response = llm.invoke(messages)
+        response = invoke_llm_with_retry(llm, messages)
         interviewer_text = response.content
 
         conversation.append({"role": "assistant", "content": interviewer_text})

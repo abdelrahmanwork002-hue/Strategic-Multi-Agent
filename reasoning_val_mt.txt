@@ -1,0 +1,97 @@
+We need to extract 10-15 key external factors from the provided text. The text includes political, economic aspects. We need to produce a JSON with "efe_matrix" list of objects. Each object: factor, type, weight, rating, justification. We need to assign weights that sum to exactly 1.0. We need 10-15 factors. Let's pick 12 factors.
+
+We need to decide weights. Let's assign weights that sum to 1.0. We'll need to be careful with decimals. Let's choose 12 factors, each weight maybe around 0.08-0.12. Let's sum.
+
+Let's list potential factors:
+
+1. Political: Digital Egypt 2030 initiative with tax incentives and grants for tech firms. Opportunity.
+
+2. Political: Data residency requirements and local data center mandates. Threat.
+
+3. Political: Regional tensions in Gulf/MENA could affect supply chains. Threat.
+
+4. Political: Bilateral trade agreements with EU/US easing export restrictions. Opportunity.
+
+5. Economic: GDP growth 5% and digital services rebound. Opportunity.
+
+6. Economic: Inflation 10% and monetary tightening. Threat (cost pressure).
+
+7. Economic: Digital economy projected $200bn by 2025, AI/SaaS 30%. Opportunity.
+
+8. Economic: Venture capital inflows in Cairo's Silicon Desert. Opportunity.
+
+9. Economic: Currency volatility of Egyptian pound affecting procurement. Threat.
+
+10. Economic: Foreign exchange controls limiting repatriation of profits. Threat.
+
+11. Economic: Need for hedging strategies and diversified client mix. Opportunity (internal strategy but external factor? maybe a response factor). But we should keep external factors only. So maybe not.
+
+12. Economic: Uneven liquidity across sectors. Threat.
+
+We have 12 factors. Let's assign weights.
+
+We need to sum to 1.0. Let's assign weights:
+
+1. Digital Egypt 2030 initiative: 0.10
+
+2. Data residency requirements: 0.08
+
+3. Regional tensions: 0.07
+
+4. Bilateral trade agreements: 0.09
+
+5. GDP growth: 0.08
+
+6. Inflation & monetary tightening: 0.07
+
+7. Digital economy projection: 0.10
+
+8. Venture capital inflows: 0.07
+
+9. Currency volatility: 0.08
+
+10. FX controls: 0.07
+
+11. Uneven liquidity: 0.07
+
+12. (We need 12 factors; we have 11. Let's add one more: "Government tightening on data sovereignty and cybersecurity" maybe same as data residency but we can differentiate: "Cybersecurity regulatory tightening" threat. Let's add: 0.07.
+
+Now sum: 0.10+0.08+0.07+0.09+0.08+0.07+0.10+0.07+0.08+0.07+0.07+0.07 = let's calculate: 0.10+0.08=0.18; +0.07=0.25; +0.09=0.34; +0.08=0.42; +0.07=0.49; +0.10=0.59; +00.07=0.66; +0.08=0.74; +0.07=0.81; +0.07=0.88; +0.07=0.95. We need 1.0. We are short 0.05. We can adjust some weights. Let's increase a few.
+
+Maybe increase Digital Egypt 2030 to 0.12 (+0.02). Increase Bilateral trade agreements to 0.11 (+0.02). Increase Digital economy projection to 0.12 (+0.02). That adds 0.06, making total 1.01. We need 1.0. Let's reduce something else by 0.01. Reduce Data residency to 0.07 (-0.01). Now recalc:
+
+0.12+0.07+0.07+0.11+0.08+0.07+0.12+0.07+0.08+0.07+0.07+0.07 = sum: 0.12+0.07=0.19; +0.07=0.26; +0.11=0.37; +0.08=0.45; +0.07=0.52; +0.12=0.64; +0.07=0.71; +0.08=0.79; +0.07=0.86; +0.07=0.93; +0.07=1.00. Good.
+
+Now ratings: We need 1-4. Let's assign.
+
+Opportunity factors: rating 3 or 4. Threat factors: rating 2 or 3. Let's decide.
+
+1. Digital Egypt 2030 initiative: Opportunity, rating 4.
+
+2. Data residency requirements: Threat, rating 2.
+
+3. Regional tensions: Threat, rating 2.
+
+4. Bilateral trade agreements: Opportunity, rating 3.
+
+5. GDP growth: Opportunity, rating 3.
+
+6. Inflation & monetary tightening: Threat, rating 2.
+
+7. Digital economy projection: Opportunity, rating 4.
+
+8. Venture capital inflows: Opportunity, rating 3.
+
+9. Currency volatility: Threat, rating 2.
+
+10. FX controls: Threat, rating 2.
+
+11. Uneven liquidity: Threat, rating 2.
+
+12. Cybersecurity regulatory tightening: Threat, rating 2.
+
+Justifications: concise 1-2 sentences.
+
+Let's craft each.
+
+Now produce JSON. Ensure no markdown.
